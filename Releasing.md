@@ -49,5 +49,7 @@ cp razergenie.spec razergenie.dsc tmp/razergenie_$version.orig.tar.xz tmp/razerg
 rm _service*
 # Delete old Debian files from previous release
 osc add https://github.com/z3ntu/RazerGenie/releases/download/v$version/RazerGenie-$version.tar.xz
+rm _service:*
+osc addremove
 ```
 * Update Solus from VM
