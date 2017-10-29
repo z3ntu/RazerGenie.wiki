@@ -4,9 +4,12 @@ Moved from the README to not confuse first users:
 
 ## Dependencies
 * Qt5 (+ the modules: DBus, Network & Xml)
-* razer-drivers
+* openrazer-daemon
+### If you want to use cmake:
 * cmake
 * extra-cmake-modules
+### If you want to use meson:
+* meson
 
 #### Ubuntu
 ```
