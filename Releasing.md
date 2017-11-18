@@ -1,54 +1,59 @@
 ## These are my personal notes on publishing a new release
+* Bump the version
+```
+set ver 0.5
+set oldver 0.4
+sed -i 's|'$oldver'|'$ver'|' meson.build CMakeLists.txt
+```
 * Write a good changelog.
 * Tag the release
 ```
-version=0.4
-git tag -s v$version -m "$version"
+git tag -s v$ver -m "$ver"
 ```
 * Create a source archive
 ```
-git archive v$version --prefix=RazerGenie-$version/ | xz > RazerGenie-$version.tar.xz
+git archive v$ver --prefix=RazerGenie-$ver/ | xz > RazerGenie-$ver.tar.xz
 ```
 * Sign the release
 ```
-gpg --armor --detach-sign RazerGenie-$version.tar.xz
-gpg --verify RazerGenie-$version.tar.xz.asc
+gpg --armor --detach-sign RazerGenie-$ver.tar.xz
+gpg --verify RazerGenie-$ver.tar.xz.asc
 ```
-* Upload `RazerGenie-$version.tar.xz` and `RazerGenie-$version.tar.xz.asc` to GitHub releases.
+* Upload `RazerGenie-$ver.tar.xz` and `RazerGenie-$ver.tar.xz.asc` to GitHub releases.
 * Update AUR.
 * Go to [packaging](https://github.com/z3ntu/packaging) repo
 ```
 cd ~/Dev/packaging/
 ```
-* Update the spec file (`Version: $version`)
+* Update the spec file (`Version: $ver`)
 ```
 cd razergenie/
-sed -i 's/Version: .*$/Version: '$version'/' razergenie.spec
+sed -i 's/Version: .*$/Version: '$ver'/' razergenie.spec
 # use razergenie.spec for OBS
 ```
 * Update debian packaging:
 ```
-dch -v $version-1
+dch -v $ver-1
 # Change UNRELEASED to stable
 # Enter changelog
 mkdir -p tmp/tmp
 cd tmp/tmp
-curl -L https://github.com/z3ntu/RazerGenie/releases/download/v$version/RazerGenie-$version.tar.xz -o ../razergenie_$version.orig.tar.xz
+curl -L https://github.com/z3ntu/RazerGenie/releases/download/v$ver/RazerGenie-$ver.tar.xz -o ../razergenie_$ver.orig.tar.xz
 cp -r ../../debian .
 debuild -us -uc -S -d
 cd ../..
-cp tmp/razergenie_$version-1.dsc razergenie.dsc
-# use tmp/razergenie_$version-1.debian.tar.xz for OBS
+cp tmp/razergenie_$ver-1.dsc razergenie.dsc
+# use tmp/razergenie_$ver-1.debian.tar.xz for OBS
 ```
 * Copy artifacts to OBS repo
 ```
-cp razergenie.spec razergenie.dsc tmp/razergenie_$version.orig.tar.xz tmp/razergenie_$version-1.debian.tar.xz /mnt/hdd/hardware:razer/razergenie/
+cp razergenie.spec razergenie.dsc tmp/razergenie_$ver.orig.tar.xz tmp/razergenie_$ver-1.debian.tar.xz /mnt/hdd/hardware:razer/razergenie/
 ```
 * Finalize OBS
 ```
 rm _service*
 # Delete old Debian files from previous release
-osc add https://github.com/z3ntu/RazerGenie/releases/download/v$version/RazerGenie-$version.tar.xz
+osc add https://github.com/z3ntu/RazerGenie/releases/download/v$ver/RazerGenie-$ver.tar.xz
 rm _service:*
 osc addremove
 ```
