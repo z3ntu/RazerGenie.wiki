@@ -5,6 +5,11 @@ set ver 0.5
 set oldver 0.4
 sed -i 's|'$oldver'|'$ver'|' meson.build CMakeLists.txt
 ```
+* Commit these changes
+```
+git add CMakeLists.txt meson.build
+git commit -m "Release version $ver"
+```
 * Write a good changelog.
 * Tag the release
 ```
