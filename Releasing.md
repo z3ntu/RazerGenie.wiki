@@ -58,6 +58,7 @@ cp razergenie.spec razergenie.dsc tmp/razergenie_$ver.orig.tar.xz tmp/razergenie
 ```
 rm _service*
 # Delete old Debian files from previous release
+rm razergenie_$oldver*
 osc add https://github.com/z3ntu/RazerGenie/releases/download/v$ver/RazerGenie-$ver.tar.xz
 rm _service:*
 osc addremove
