@@ -5,18 +5,14 @@ Moved from the README to not confuse first users:
 ## Dependencies
 * Qt5 (+ the modules: DBus, Network & Xml)
 * openrazer-daemon
-### If you want to use cmake:
-* cmake
-* extra-cmake-modules
-### If you want to use meson:
-* meson
+* meson or cmake
 
 #### Ubuntu
 ```
-sudo apt install cmake extra-cmake-modules qt5-default
+sudo apt install meson extra-cmake-modules qt5-default
 ```
 
 #### Arch Linux
 ```
-sudo pacman -S --needed cmake extra-cmake-modules qt5-base
+sudo pacman -S --needed meson extra-cmake-modules qt5-base
 ```
