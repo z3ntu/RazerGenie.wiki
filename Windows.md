@@ -34,10 +34,10 @@ ninja
 mkdir dist
 cd dist
 # copy build exe and librazer dll
-cp ../src/razergenie.exe ../src/librazer/librazer-0.dll .
+cp ../src/razergenie.exe ../src/librazer/libopenrazer-0.dll .
 # copy all qt5 + rest dlls (could actually be a subset but copying all was faster)
 cp /usr/i686-w64-mingw32/bin/*.dll .
-# copy the qt platforms folder (otherwise https://stackoverflow.com/questions/20495620/qt-5-1-1-application-failed-to-start-because-platform-plugin-windows-is-missi)
+# copy the qt platforms folder (otherwise https://stackoverflow.com/q/20495620)
 cp -r /usr/i686-w64-mingw32/lib/qt/plugins/platforms/ .
 cd ..
 zip -r razergenie_windows.zip dist/
