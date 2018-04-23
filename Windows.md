@@ -33,8 +33,8 @@ ninja
 ```
 mkdir dist
 cd dist
-# copy build exe and librazer dll
-cp ../src/razergenie.exe ../src/librazer/libopenrazer-0.dll .
+# copy build exe and libopenrazer dll
+cp ../src/razergenie.exe ../src/libopenrazer/libopenrazer-0.dll .
 # copy all qt5 + rest dlls (could actually be a subset but copying all was faster)
 cp /usr/i686-w64-mingw32/bin/*.dll .
 # copy the qt platforms folder (otherwise https://stackoverflow.com/q/20495620)
