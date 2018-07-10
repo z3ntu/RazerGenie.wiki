@@ -11,3 +11,14 @@ Then add the file to `data/meson.build` and `data/CMakeLists.txt` in the corresp
 Use Qt Linguist to open the `.ts` file you want to edit.
 
 A full manual is available [on doc.qt.io](https://doc.qt.io/qt-5/linguist-translators.html).
+
+# Testing a translation
+```
+meson build
+cd build/
+meson configure -Dprefix=$PWD -Ddatadir=
+ninja
+mkdir -p razergenie/translations/
+ln -sf ../../data/de.qm razergenie/translations/
+env LANG=de ./src/razergenie
+```
