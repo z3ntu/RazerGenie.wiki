@@ -9,10 +9,10 @@ Moved from the README to not confuse first users:
 
 #### Ubuntu
 ```
-sudo apt install meson extra-cmake-modules qt5-default
+sudo apt install meson qt5-default
 ```
 
 #### Arch Linux
 ```
-sudo pacman -S --needed meson extra-cmake-modules qt5-base
+sudo pacman -S --needed meson qt5-base
 ```
