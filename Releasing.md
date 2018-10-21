@@ -5,6 +5,7 @@ set ver 0.5
 set oldver 0.4
 sed -i 's|'$oldver'|'$ver'|' meson.build CMakeLists.txt
 ```
+* Put the changelog into `data/xyz.z3ntu.razergenie.appdata.xml`
 * Commit these changes
 ```
 git add CMakeLists.txt meson.build
