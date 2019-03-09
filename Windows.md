@@ -24,15 +24,13 @@ endian = 'little'
 ```
 ## Build
 ```
-mkdir win32-build
-cd win32-build
-meson .. --cross-file ../mingw_cross.txt
-ninja
+meson win32-build --cross-file mingw_cross.txt
+ninja -C win32-build
 ```
 ## Distribute
 ```
-mkdir dist
-cd dist
+mkdir win32-build/dist
+cd win32-build/dist
 # copy build exe and libopenrazer dll
 cp ../src/razergenie.exe ../src/libopenrazer/libopenrazer-0.dll .
 # copy all qt5 + rest dlls (could actually be a subset but copying all was faster)
