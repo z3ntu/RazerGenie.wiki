@@ -5,7 +5,7 @@ A fun project to get RazerGenie running on Windows.
 Install `mingw-w64-qt5-base` from the AUR.
 
 ## Configure
-`mingw_cross.txt`:
+`~/.local/share/meson/cross/i686-w64-mingw32`:
 ```
 [binaries]
 c = '/usr/bin/i686-w64-mingw32-gcc'
@@ -24,7 +24,7 @@ endian = 'little'
 ```
 ## Build
 ```
-meson win32-build --cross-file mingw_cross.txt
+meson win32-build --cross-file i686-w64-mingw32
 ninja -C win32-build
 ```
 ## Distribute
