@@ -65,3 +65,9 @@ rm _service:*
 osc addremove
 ```
 * Update Solus from VM
+* Update Flathub
+```
+# edit xyz.z3ntu.razergenie.json url & sha256
+flatpak-builder --force-clean build-dir xyz.z3ntu.razergenie.json
+# install somehow?
+```
