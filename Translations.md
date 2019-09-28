@@ -1,7 +1,7 @@
 # Creating a new translation
 Run the following command in your terminal:
 ```
-lupdate -verbose $(find src/ -name "*.cpp" -or -name "*.h") -ts data/translations/$LANG.ts
+lupdate -verbose $(find src/ -name "*.cpp" -not -path "src/libopenrazer/*" -or -name "*.h" -not -path "src/libopenrazer/*") ui/*.ui -ts data/translations/$LANG.ts
 ```
 **`$LANG` should always be "a lowercase, two-letter, ISO 639 language code"!**
 
