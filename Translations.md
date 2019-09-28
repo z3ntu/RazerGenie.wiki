@@ -20,5 +20,5 @@ meson configure -Dprefix=$PWD -Ddatadir=
 ninja
 mkdir -p razergenie/translations/
 ln -sf ../../data/de.qm razergenie/translations/
-env LANG=de ./src/razergenie
+env LANGUAGE=de ./src/razergenie
 ```
