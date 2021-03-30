@@ -18,7 +18,7 @@ meson build
 cd build/
 meson configure -Dprefix=$PWD -Ddatadir=
 ninja
-mkdir -p razergenie/translations/
+mkdir -p razergenie/
 ln -sf ../data/translations razergenie/translations
 env LANGUAGE=de ./src/razergenie
 ```
