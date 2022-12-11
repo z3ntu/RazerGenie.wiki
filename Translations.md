@@ -1,11 +1,13 @@
 # Creating a new translation
 Run the following command in your terminal:
 ```
-lupdate -verbose $(find src/ -name "*.cpp" -not -path "src/libopenrazer/*" -or -name "*.h" -not -path "src/libopenrazer/*") ui/*.ui -ts data/translations/$LANG.ts
+lupdate -verbose $(find src/ -name "*.cpp" -or -name "*.h") ui/*.ui -ts data/translations/$LANG.ts
 ```
+To clean up vanished translations, add `-no-obsolete` parameter.
+
 **`$LANG` should always be "a lowercase, two-letter, ISO 639 language code"!**
 
-Then add the file to `data/meson.build` and `data/CMakeLists.txt` in the corresponding arrays/lists (marked with `# add new languages here!`).
+Then add the language to `data/translations/meson.build`.
 
 # Editing a translation
 Use Qt Linguist to open the `.ts` file you want to edit.
@@ -14,11 +16,13 @@ A full manual is available [on doc.qt.io](https://doc.qt.io/qt-5/linguist-transl
 
 # Testing a translation
 ```
-meson build
-cd build/
+meson setup builddir/
+cd builddir/
 meson configure -Dprefix=$PWD -Ddatadir=
-ninja
+meson compile
 mkdir -p razergenie/
 ln -sf ../data/translations razergenie/translations
-env LANGUAGE=de ./src/razergenie
+LANGUAGE=de ./src/razergenie
 ```
+
+**Note:** Some strings are part of [libopenrazer](https://github.com/z3ntu/libopenrazer) and need to be added there.
