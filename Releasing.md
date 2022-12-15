@@ -1,15 +1,13 @@
 ## These are my personal notes on publishing a new release
-* Bump the version
 ```
-set ver 0.5
-set oldver 0.4
-sed -i 's|'$oldver'|'$ver'|' meson.build CMakeLists.txt
+set ver 1.0.0
 ```
+* Bump the version in meson.build `version` field
 * Write a good changelog.
 * Put the changelog into `data/xyz.z3ntu.razergenie.appdata.xml`
 * Commit these changes
 ```
-git add CMakeLists.txt meson.build
+git add -u
 git commit -m "Release version $ver"
 ```
 * Tag the release
@@ -19,14 +17,29 @@ git tag -s v$ver -m "$ver"
 * Create a source archive
 ```
 git archive v$ver --prefix=RazerGenie-$ver/ | xz > RazerGenie-$ver.tar.xz
+git archive v$ver --prefix=libopenrazer-$ver/ | xz > libopenrazer-$ver.tar.xz
 ```
 * Sign the release
 ```
 gpg --armor --detach-sign RazerGenie-$ver.tar.xz
 gpg --verify RazerGenie-$ver.tar.xz.asc
+gpg --armor --detach-sign libopenrazer-$ver.tar.xz
+gpg --verify libopenrazer-$ver.tar.xz.asc
+```
+* Push git
+```
+git push --follow-tags
 ```
 * Upload `RazerGenie-$ver.tar.xz` and `RazerGenie-$ver.tar.xz.asc` to GitHub releases.
-* Update AUR.
+* Update Arch Linux (AUR)
+* Update Alpine Linux
+* Update Flathub
+```
+# edit xyz.z3ntu.razergenie.json url & sha256
+flatpak-builder --user --install --force-clean build-dir xyz.z3ntu.razergenie.json
+flatpak run xyz.z3ntu.razergenie//master
+# push to new branch, open PR to master, wait for test build, merge to master
+```
 * Go to [packaging](https://github.com/z3ntu/packaging) repo
 ```
 cd ~/dev/packaging/
@@ -63,10 +76,4 @@ rm razergenie_$oldver*
 osc add https://github.com/z3ntu/RazerGenie/releases/download/v$ver/RazerGenie-$ver.tar.xz
 rm _service:*
 osc addremove
-```
-* Update Flathub
-```
-# edit xyz.z3ntu.razergenie.json url & sha256
-flatpak-builder --force-clean --install --user build-dir xyz.z3ntu.razergenie.json
-flatpak run xyz.z3ntu.razergenie//master
 ```
