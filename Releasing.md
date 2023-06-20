@@ -2,7 +2,8 @@
 ```
 set ver 1.0.0
 ```
-* Bump the version in meson.build `version` field
+* Bump the version in `meson.build` - `version`
+* Bump the version in `data/Info.plist` - `CFBundleShortVersionString`
 * Write a good changelog.
 * Put the changelog into `data/xyz.z3ntu.razergenie.appdata.xml`
 * Commit these changes
