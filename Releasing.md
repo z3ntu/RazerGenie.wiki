@@ -2,6 +2,7 @@
 ```
 set ver 1.0.0
 ```
+* Bump minimum version of libopenrazer
 * Bump the version in `meson.build` - `version`
 * Bump the version in `data/Info.plist` - `CFBundleShortVersionString`
 * Write a good changelog.
@@ -17,15 +18,15 @@ git tag -s v$ver -m "$ver"
 ```
 * Create a source archive
 ```
-git archive v$ver --prefix=RazerGenie-$ver/ | xz > RazerGenie-$ver.tar.xz
 git archive v$ver --prefix=libopenrazer-$ver/ | xz > libopenrazer-$ver.tar.xz
+git archive v$ver --prefix=RazerGenie-$ver/ | xz > RazerGenie-$ver.tar.xz
 ```
 * Sign the release
 ```
-gpg --armor --detach-sign RazerGenie-$ver.tar.xz
-gpg --verify RazerGenie-$ver.tar.xz.asc
 gpg --armor --detach-sign libopenrazer-$ver.tar.xz
 gpg --verify libopenrazer-$ver.tar.xz.asc
+gpg --armor --detach-sign RazerGenie-$ver.tar.xz
+gpg --verify RazerGenie-$ver.tar.xz.asc
 ```
 * Push git
 ```
@@ -49,25 +50,26 @@ cd ~/dev/packaging/
 ```
 cd razergenie/
 sed -i 's/Version: .*$/Version: '$ver'/' razergenie.spec
-# use razergenie.spec for OBS
 ```
 * Update debian packaging:
 ```
+podman run --rm -it -v $PWD:/data debian:latest
+apt update && apt -y install devscripts neovim
+cd /data
+export DEBEMAIL=luca@z3ntu.xyz; export DEBFULLNAME="Luca Weiss"
 dch -v $ver-0
-# Change UNRELEASED to stable
-# Enter changelog
+# Use "New upstream release" as changelog
+dch -r stable
 mkdir -p tmp/tmp
 cd tmp/tmp
 curl -L https://github.com/z3ntu/RazerGenie/releases/download/v$ver/RazerGenie-$ver.tar.xz -o ../razergenie_$ver.orig.tar.xz
 cp -r ../../debian .
 debuild -us -uc -S -d
 cd ../..
-cp tmp/razergenie_$ver-0.dsc razergenie.dsc
-# use tmp/razergenie_$ver-0.debian.tar.xz for OBS
 ```
 * Copy artifacts to OBS repo
 ```
-cp razergenie.spec razergenie.dsc tmp/razergenie_$ver.orig.tar.xz tmp/razergenie_$ver-0.debian.tar.xz ~/dev/open-build-service/hardware:razer/razergenie/
+cp razergenie.spec tmp/razergenie_$ver-0.dsc tmp/razergenie_$ver.orig.tar.xz tmp/razergenie_$ver-0.debian.tar.xz ~/dev/open-build-service/hardware:razer/razergenie/
 ```
 * Finalize OBS
 ```
