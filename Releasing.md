@@ -1,4 +1,7 @@
 ## These are my personal notes on publishing a new release
+
+See [libopenrazer Releasing page](https://github.com/z3ntu/libopenrazer/wiki/Releasing) first, half of the steps can be done at the same time though.
+
 ```
 set ver 1.0.0
 ```
@@ -18,13 +21,10 @@ git tag -s v$ver -m "$ver"
 ```
 * Create a source archive
 ```
-git archive v$ver --prefix=libopenrazer-$ver/ | xz > libopenrazer-$ver.tar.xz
 git archive v$ver --prefix=RazerGenie-$ver/ | xz > RazerGenie-$ver.tar.xz
 ```
 * Sign the release
 ```
-gpg --armor --detach-sign libopenrazer-$ver.tar.xz
-gpg --verify libopenrazer-$ver.tar.xz.asc
 gpg --armor --detach-sign RazerGenie-$ver.tar.xz
 gpg --verify RazerGenie-$ver.tar.xz.asc
 ```
