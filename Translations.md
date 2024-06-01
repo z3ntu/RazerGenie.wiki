@@ -20,9 +20,10 @@ meson setup builddir/
 cd builddir/
 meson configure -Dprefix=$PWD -Ddatadir=
 meson compile
-mkdir -p razergenie/
+mkdir -p razergenie/ libopenrazer/
 ln -sf ../data/translations razergenie/translations
+ln -s ../subprojects/libopenrazer/translations libopenrazer/translations
 LANGUAGE=de ./src/razergenie
 ```
 
-**Note:** Some strings are part of [libopenrazer](https://github.com/z3ntu/libopenrazer) and need to be added there.
+**Note:** Some strings (such as effect names and lighting locations) are part of [libopenrazer](https://github.com/z3ntu/libopenrazer) and need to be added there.
