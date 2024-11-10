@@ -81,3 +81,5 @@ rm _service:*
 osc addremove
 osc commit # message: "v$ver"
 ```
+
+* Post release announcement on Mastodon (personal account, re-toot with OpenRazer account)
