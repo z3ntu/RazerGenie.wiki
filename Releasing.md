@@ -3,7 +3,7 @@
 See [libopenrazer Releasing page](https://github.com/z3ntu/libopenrazer/wiki/Releasing) first, half of the steps can be done at the same time though.
 
 ```
-set ver 1.0.0
+set ver 1.2.0
 ```
 * Bump minimum version of libopenrazer
 * Bump the version in `meson.build` - `version`
@@ -53,10 +53,10 @@ sed -i 's/Version: .*$/Version: '$ver'/' razergenie.spec
 ```
 * Update debian packaging:
 ```
-podman run --rm -it -v $PWD:/data debian:latest
+podman run --rm -it -v $PWD:/data -e TZ=$(timedatectl show -P Timezone) -e ver=$ver debian:latest
 apt update && apt -y install devscripts neovim
 cd /data
-export DEBEMAIL=luca@z3ntu.xyz; export DEBFULLNAME="Luca Weiss"
+export DEBEMAIL=debian@lucaweiss.eu; export DEBFULLNAME="Luca Weiss"
 dch -v $ver-0
 # Use "New upstream release" as changelog
 dch -r stable
@@ -79,4 +79,5 @@ rm razergenie_$oldver*
 osc add https://github.com/z3ntu/RazerGenie/releases/download/v$ver/RazerGenie-$ver.tar.xz
 rm _service:*
 osc addremove
+osc commit # message: "v$ver"
 ```
