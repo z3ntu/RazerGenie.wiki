@@ -53,10 +53,9 @@ sed -i 's/Version: .*$/Version: '$ver'/' razergenie.spec
 ```
 * Update debian packaging:
 ```
-podman run --rm -it -v $PWD:/data -e TZ=$(timedatectl show -P Timezone) -e ver=$ver debian:latest
+podman run --rm -it -v $PWD:/data -e TZ=$(timedatectl show -P Timezone) -e ver=$ver -e DEBEMAIL -e DEBFULLNAME debian:latest
 apt update && apt -y install devscripts neovim
 cd /data
-export DEBEMAIL=debian@lucaweiss.eu; export DEBFULLNAME="Luca Weiss"
 dch -v $ver-0
 # Use "New upstream release" as changelog
 dch -r stable
