@@ -12,7 +12,7 @@ Then add the language to `data/translations/meson.build`.
 # Editing a translation
 Use Qt Linguist to open the `.ts` file you want to edit.
 
-A full manual is available [on doc.qt.io](https://doc.qt.io/qt-5/linguist-translators.html).
+A full manual is available [on doc.qt.io](https://doc.qt.io/qt-6/linguist-translators.html).
 
 # Testing a translation
 ```
@@ -22,8 +22,8 @@ meson configure -Dprefix=$PWD -Ddatadir=
 meson compile
 mkdir -p razergenie/ libopenrazer/
 ln -sf ../data/translations razergenie/translations
-ln -s ../subprojects/libopenrazer/translations libopenrazer/translations
+ln -sf ../subprojects/libopenrazer/translations libopenrazer/translations
 LANGUAGE=de ./src/razergenie
 ```
 
-**Note:** Some strings (such as effect names and lighting locations) are part of [libopenrazer](https://github.com/z3ntu/libopenrazer) and need to be added there.
+**Note:** Some strings (such as effect names and lighting locations) are part of [libopenrazer](https://github.com/z3ntu/libopenrazer) and need to be added there. See [here](https://github.com/z3ntu/libopenrazer/wiki/Translations) for details.
